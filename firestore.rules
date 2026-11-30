@@ -1,0 +1,116 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in [
+          'connect2imranaumar2002@gmail.com',
+          'nafiusalis5@gmail.com',
+          'ibrahimsalis3117@gmail.com'
+        ];
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function validLikeChange() {
+      return signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes'])
+        && request.resource.data.likes is list
+        && request.resource.data.likes.size() <= 500
+        && request.resource.data.likes.toSet().difference(resource.data.likes.toSet()).hasOnly([request.auth.uid])
+        && resource.data.likes.toSet().difference(request.resource.data.likes.toSet()).hasOnly([request.auth.uid]);
+    }
+
+    function validComment() {
+      return signedIn()
+        && request.resource.data.keys().hasAll(['uid','authorName','text','createdAt'])
+        && request.resource.data.keys().hasOnly(['uid','authorName','text','createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0
+        && request.resource.data.text.size() <= 500
+        && request.resource.data.authorName is string
+        && request.resource.data.authorName.size() <= 120;
+    }
+
+    match /studentApplications/{applicationId} {
+      allow read, write: if isAdmin();
+      allow create: if signedIn()
+        && request.resource.data.submittedBy == request.auth.uid
+        && request.resource.data.submittedEmail == request.auth.token.email
+        && request.resource.data.status == 'pending'
+        && request.resource.data.studentName is string
+        && request.resource.data.guardianName is string
+        && request.resource.data.guardianPhone is string
+        && request.resource.data.classLevel is string;
+      allow read: if signedIn() && resource.data.submittedBy == request.auth.uid;
+    }
+
+    match /studentProfiles/{studentUid} {
+      allow read: if isAdmin() || isOwner(studentUid);
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /schoolPosts/{postId} {
+      allow read: if true;
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || validLikeChange();
+      match /comments/{commentId} {
+        allow read: if true;
+        allow create: if validComment();
+        allow update: if false;
+        allow delete: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      }
+    }
+
+    match /schoolMedia/{mediaId} {
+      allow read: if true;
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || validLikeChange();
+      match /comments/{commentId} {
+        allow read: if true;
+        allow create: if validComment();
+        allow update: if false;
+        allow delete: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      }
+    }
+
+    match /schoolAudio/{audioId} {
+      allow read: if true;
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || validLikeChange();
+    }
+
+    match /schoolLive/{liveId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Student recordings and assessment marks are restricted to verified school admins.
+    match /studentRecordings/{recordingId} {
+      allow read, create, update, delete: if isAdmin();
+    }
+
+    match /users/{userUid} {
+      allow read: if isAdmin() || isOwner(userUid);
+      allow create, update: if isAdmin() || isOwner(userUid);
+      allow delete: if isAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if isAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
