@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script src="https://quge5.com/88/tag.min.js" data-zone="314467" async data-cfasync="false"></script>
+<!-- Intrusive third-party pop-under advertising disabled for a safer student experience. -->
 <meta name="theme-color" content="#103d32">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
@@ -88,8 +88,67 @@ main{padding:clamp(16px,2.4vw,34px)}
 .dark-mode .ad-ticker{background:#1b2922;color:#edf4ef;border-color:#34453c}
 @media(prefers-reduced-motion:reduce){.ad-ticker-track{animation:none;padding-left:12px;white-space:normal;min-width:0;flex-wrap:wrap}}
 
+
+/* Screening application page: formal Saudi-style green status panel */
+.screening-status-card{padding:0!important;overflow:hidden;border:1px solid #d8e8df!important;background:#fff!important;border-radius:22px!important;box-shadow:0 14px 38px #0b302815!important;color:#18372c!important}
+.screening-status-top{padding:25px 24px 22px;background:radial-gradient(circle at 85% 12%,#ffffff25,transparent 28%),linear-gradient(125deg,#087f70,#064b42 75%,#07382f);color:#fff;position:relative}
+.screening-status-top:after{content:"";position:absolute;inset:auto 0 0;height:4px;background:linear-gradient(90deg,#d9b85e,#fff0b8,#d9b85e)}
+.screening-kicker{display:block;font-size:11px;font-weight:900;letter-spacing:.12em;color:#f1d98f}
+.screening-arabic{display:block;font-size:20px;font-weight:800;margin:15px 0 5px}
+.screening-status-top h3{font-size:22px;margin:4px 0 7px;color:#fff}
+.screening-status-top p{margin:0;color:#e3f3ed;font-size:13px}
+.screening-status-body{padding:22px 24px 25px}
+.screening-status-body #studentPortalName{font-size:clamp(25px,5vw,34px)!important;color:#073f35;margin:5px 0 12px!important}
+.screening-status-body #studentPortalNumber{font-size:18px!important;color:#176b55}
+.screening-status-pill{display:inline-flex;padding:12px 18px!important;border-radius:40px!important;background:#fff4d9!important;border:1px solid #e8d39a!important;color:#775515!important;font-weight:850;margin:12px 0 18px!important}
+.screening-status-pill.accepted{background:#e3f6eb!important;border-color:#b7e1c7!important;color:#14623f!important}
+.screening-status-pill.rejected{background:#fff0ef!important;border-color:#efc8c3!important;color:#a32620!important}
+.screening-status-body #studentPortalDetails{font-size:15px!important;line-height:1.95!important;color:#263d34}
+.screening-status-body #studentPortalMessage{padding:12px 14px;border-radius:12px;background:#f3f8f5;color:#245b48}
+@media(max-width:620px){.screening-status-top{padding:21px 18px}.screening-status-body{padding:19px 18px}.portal-clock{display:flex!important;visibility:visible!important;opacity:1!important;position:relative!important;order:3!important;flex:1 0 100%!important;width:100%!important;min-width:0!important;max-width:none!important;margin:7px 0 2px!important;background:#082f27!important;min-height:42px!important}.top{height:auto!important;min-height:0!important;align-items:center!important;flex-wrap:wrap!important;overflow:visible!important}.top .brand{flex:1 1 auto}.sidebar{top:116px!important;height:calc(100dvh - 116px)!important}}
+
+/* Study-in-Saudi-inspired application details layout: same information hierarchy, not copied branding */
+.screening-status-card{padding:0!important;overflow:hidden;border:1px solid #e5e9e7!important;background:#fff!important;border-radius:20px!important;box-shadow:0 8px 28px #183d3010!important;color:#172b24!important}
+.screening-status-hero{padding:24px 22px 27px;color:#fff;background:linear-gradient(125deg,#0b8978 0%,#08705f 42%,#064438 100%);position:relative;overflow:hidden}
+.screening-status-hero:after{content:"";position:absolute;width:115%;height:130px;left:-8%;bottom:-93px;border:1px solid #ffffff24;border-radius:50%;box-shadow:0 -13px 0 -12px #ffffff24,0 -27px 0 -26px #ffffff20;transform:rotate(-7deg)}
+.screening-brandline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.screening-kicker{font-size:10px;font-weight:900;letter-spacing:.11em;color:#f3d98e}
+.screening-arabic{font-size:18px;font-weight:850}
+.screening-idline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:25px 0 18px}
+.screening-label{display:block;font-size:10px;letter-spacing:.1em;color:#d5eee7;margin-bottom:6px}
+#studentPortalApplicationId{font-size:clamp(20px,4vw,28px);letter-spacing:.02em;color:white}
+.screening-status-pill{display:inline-flex;align-items:center;padding:9px 15px!important;border-radius:30px!important;background:#fff!important;border:1px solid #e9d8a6!important;color:#76531a!important;font-size:13px;font-weight:850;white-space:normal;margin:0!important}
+.screening-status-pill.accepted{background:#e5f7ec!important;border-color:#b8e1c8!important;color:#14623f!important}
+.screening-status-pill.rejected{background:#fff0ef!important;border-color:#efc8c3!important;color:#a32620!important}
+.screening-meta{display:flex;gap:9px;flex-wrap:wrap;position:relative;z-index:1}
+.screening-meta span{background:#ffffff19;border:1px solid #ffffff1b;border-radius:8px;padding:7px 10px;font-size:12px;color:#f4fbf8}
+.screening-stage{margin:-1px 0 0;padding:18px 20px;background:#fff;border:1px solid #edf0ed;border-radius:0 0 15px 15px;position:relative;z-index:2}
+.screening-stage>div:first-child{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.screening-stage>div:first-child b{font-size:16px}.screening-stage>div:first-child span{font-size:12px;color:#84928b}
+.screening-stage-track{height:6px;border-radius:9px;background:#edf1ee;margin:13px 0 10px;overflow:hidden}
+.screening-stage-track span{display:block;height:100%;width:14.28%;background:#d8ae55;border-radius:9px;transition:width .2s}
+.screening-stage>strong{display:block;color:#b98d36;font-size:13px}
+.screening-status-body{padding:23px 20px 25px}
+.screening-section-title{font-size:15px;font-weight:850;color:#172f27;margin:15px 0 13px;padding-bottom:9px;border-bottom:1px solid #e9eeea}
+.screening-status-body #studentPortalName{font-size:clamp(25px,5vw,34px)!important;color:#153e32;margin:8px 0!important}
+.screening-student-number{font-size:18px;font-weight:850;color:#176b55;margin:8px 0 14px}
+.screening-admin-message{padding:12px 14px;border-radius:11px;background:#f2f8f5;color:#245b48;line-height:1.65}
+.screening-preferences{display:grid;grid-template-columns:1fr;gap:10px}
+.screening-preference-card{border:1px solid #e4e9e6;border-radius:13px;padding:14px;display:grid;grid-template-columns:8px 1fr;gap:12px;background:#fff}
+.screening-preference-accent{background:#f0dfbd;border-radius:8px}
+.screening-preference-card small{display:block;color:#8b9690;font-size:11px;margin-bottom:5px}
+.screening-preference-card strong{display:block;color:#1d342b;font-size:16px;margin-bottom:7px}
+.screening-preference-card span{display:inline-block;background:#eef3f8;color:#45617c;border-radius:18px;padding:5px 10px;font-size:12px}
+.screening-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.screening-detail{padding:11px 0;border-bottom:1px solid #edf0ed;min-width:0}
+.screening-detail small{display:block;color:#89948e;font-size:11px;margin-bottom:4px}
+.screening-detail strong{display:block;color:#273b32;font-size:14px;font-weight:650;overflow-wrap:anywhere}
+.screening-admission{font-size:14px;font-weight:800;color:#174d3c;margin:18px 0 0;padding:12px;background:#f2f7f3;border-radius:10px}
+.dark-mode .screening-status-card,.dark-mode .screening-stage,.dark-mode .screening-preference-card{background:#1b2922!important;color:#edf4ef;border-color:#34453c!important}
+.dark-mode .screening-section-title,.dark-mode .screening-preference-card strong,.dark-mode .screening-detail strong{color:#edf4ef}
+@media(max-width:560px){.screening-status-hero{padding:20px 16px 24px}.screening-status-body{padding:17px 15px 21px}.screening-stage{padding:15px}.screening-details{grid-template-columns:1fr}.screening-idline{align-items:flex-start}.screening-meta span{font-size:11px}}
 </style>
- <meta name="monetag" content="92ca52b98fb932af014e92f3021ac17f">
+ <meta name="monetag" content="92ca52b98fb932af014e92f3021ac17f">\n <!-- Monetag in-page push ad zone: avoids the old tap-triggered popunder zone. -->\n <script src="https://quge5.com/88/tag.min.js" data-zone="12332151" async data-cfasync="false"></script>
 
 </head>
 <body>
@@ -244,7 +303,7 @@ main{padding:clamp(16px,2.4vw,34px)}
      <h3 id="liveTitle" style="margin:10px 0">Abi Ayyubal Ansari Smart School Live</h3>
      <div id="livePlayerWrap" class="hidden" style="position:relative;width:100%;aspect-ratio:16/9;background:#101915;border-radius:14px;overflow:hidden"><iframe id="livePlayer" title="School live video" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
      <p class="small" id="liveFallback">When the school starts a live broadcast, it will appear here. Facebook controls which live comments and reactions can be embedded.</p>
-     <div class="ad-ticker" role="region" aria-label="Live school announcement"><div class="ad-ticker-label">📢 LIVE SANARWA</div><div class="ad-ticker-window"><div class="ad-ticker-track"><span class="ad-ticker-item">ABI AYYUBAL ANSARI SMART SCHOOL · KU BI SAƘONNIN MAKARANTA</span><span class="ad-ticker-item">ABI AYYUBAL ANSARI SMART SCHOOL · ILIMI DA TARBIYYA</span></div></div></div>
+     <div class="ad-ticker" role="region" aria-label="Live school announcement"><div class="ad-ticker-label">📢 LIVE SANARWA</div><div class="ad-ticker-window"><div class="ad-ticker-track" id="liveAnnouncementText"><span class="ad-ticker-item">📢 ABI AYYUBAL ANSARI SMART SCHOOL — Ana sanar da iyaye da ɗalibai su bibiyi darussa, halartar aji, da saƙonnin hukuma domin samun ingantaccen ilimi da tarbiyya.</span></div></div></div>
     </div>
     <div id="studentRecorderBox" class="panel admin-box hidden" style="margin-top:15px"><h3>🎥 Student-by-Student Video Recording</h3><p class="small">Record one student at a time. Each saved clip uploads separately to Cloudinary; Firestore stores its details and marks. Use headphones to reduce Facebook speaker echo.</p><div class="field"><label for="recordStudentName">Student full name</label><input id="recordStudentName" maxlength="140" placeholder="Enter student name" required></div><div class="form-grid"><div class="field"><label for="markHadda">Makin Hadda</label><input id="markHadda" type="number" min="0" max="100"></div><div class="field"><label for="markTajweed">Makin Tajweed</label><input id="markTajweed" type="number" min="0" max="100"></div><div class="field"><label for="markSauti">Makin Sauti</label><input id="markSauti" type="number" min="0" max="100"></div><div class="field"><label for="markNatsuwa">Makin Natsuwa</label><input id="markNatsuwa" type="number" min="0" max="100"></div><div class="field"><label for="studentEffort">Student effort</label><select id="studentEffort"><option value="">Choose</option><option value="yes">Yes</option><option value="no">No</option></select></div></div><div class="field"><label for="effortNotes">Detailed student effort notes</label><textarea id="effortNotes" rows="4" maxlength="3000"></textarea></div><video id="studentRecordPreview" playsinline autoplay muted controls style="display:none;width:100%;max-height:320px;background:#111;border-radius:12px"></video><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button type="button" class="btn" id="startStudentRecording">● START STUDENT</button><button type="button" class="btn outline" id="stopStudentRecording" disabled>■ STOP</button><button type="button" class="btn gold" id="saveStudentVideo" disabled>SAVE STUDENT VIDEO</button><button type="button" class="btn outline" id="nextStudentRecording" disabled>NEXT STUDENT</button></div><div id="studentRecordStatus" class="status" role="status"></div><h4>Saved student recordings</h4><div id="studentRecordingList" class="media-grid"><div class="empty">No student recordings yet.</div></div></div>
     <div class="panel" style="margin-top:15px"><h3>💻 Live Videos & Recordings</h3><p class="small">Previous school broadcasts saved by the Admin will remain available here for replay.</p><div id="liveArchiveList" class="media-grid"><div class="empty">No saved recordings yet.</div></div></div>
@@ -253,7 +312,7 @@ main{padding:clamp(16px,2.4vw,34px)}
      <p class="small">Start Facebook Live from your school Page or profile, make the broadcast Public, then paste its Facebook Live/video link below. The portal will try to embed it; The portal will display the embedded stream when Facebook allows embedding.</p>
      <form id="liveForm">
       <div class="field"><label for="liveAdminTitle">Live title</label><input id="liveAdminTitle" maxlength="150" placeholder="School live lesson" required></div>
-      <div class="field"><label for="liveAdminUrl">Facebook Live / video URL</label><input id="liveAdminUrl" type="url" placeholder="https://www.facebook.com/.../videos/..." required></div>
+      <div class="field"><label for="liveAdminUrl">Facebook Live / video URL</label><input id="liveAdminUrl" type="url" placeholder="https://www.facebook.com/.../videos/..." required></div>\n      <div class="field"><label for="liveAnnouncementInput">Saƙon sanarwa da zai bayyana a ƙarƙashin Live</label><textarea id="liveAnnouncementInput" rows="3" maxlength="500" placeholder="Rubuta sanarwar makaranta mai ma’ana..."></textarea></div>
       <label style="display:flex;gap:9px;align-items:center;margin:12px 0"><input id="liveEnabled" type="checkbox" checked style="width:auto"> Broadcast is live / publish to portal</label>
       <button class="btn" type="submit">Save Live Settings</button>
       <button class="btn outline" type="button" id="liveStopBtn" style="margin-left:7px">End Live & Save Replay</button>
@@ -265,7 +324,7 @@ main{padding:clamp(16px,2.4vw,34px)}
 
    <section id="page-account" class="page hidden">
     <div class="page-head"><div><h2 data-i18n="accountTitle">Asusu na</h2><p data-i18n="accountDesc">Bayanan shiga da matsayin asusu.</p></div></div>
-    <div class="panel"><div class="metric"><div class="metric-icon">◉</div><div><strong id="accountName">—</strong><span id="accountEmail">—</span></div></div><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><p class="small" id="adminLabel"></p><div id="studentPortal" class="panel" style="margin:14px 0;background:#f8fbf8"><h3>حالة طلب التسجيل / Application status</h3><h2 id="studentPortalName" style="margin:8px 0;font-size:25px">—</h2><div id="studentPortalNumber" style="font-size:19px;font-weight:850;margin:8px 0">Student Number: —</div><p id="studentPortalStatus" class="status-badge">UNDER REVIEW</p><p id="studentPortalMessage" class="small"></p><p id="studentPortalDetails" style="font-size:15px;line-height:1.8;white-space:pre-wrap"></p><p id="studentPortalAdmission" style="font-size:15px;font-weight:700"></p></div><button class="btn outline" id="accountLogout" data-i18n="signOut">Fita daga asusu</button></div>
+    <div class="panel"><div class="metric"><div class="metric-icon">◉</div><div><strong id="accountName">—</strong><span id="accountEmail">—</span></div></div><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><p class="small" id="adminLabel"></p><div id="studentPortal" class="panel screening-status-card" style="margin:14px 0"><div class="screening-status-hero"><div class="screening-brandline"><span class="screening-kicker">ABI AYYUBAL ANSARI SMART SCHOOL</span><span class="screening-arabic">حالة طلب التسجيل</span></div><div class="screening-idline"><div><span class="screening-label">APPLICATION NUMBER</span><strong id="studentPortalApplicationId">—</strong></div><span id="studentPortalStatus" class="status-badge screening-status-pill">UNDER REVIEW</span></div><div class="screening-meta"><span id="studentPortalSubmitted">◷ —</span><span id="studentPortalLevel">♧ —</span><span id="studentPortalCountry">⚑ —</span></div></div><div class="screening-stage"><div><b>Application Stages</b><span id="studentPortalStageCount">1/7 stages completed</span></div><div class="screening-stage-track"><span id="studentPortalStageBar"></span></div><strong id="studentPortalStageName">Educational Institution Review</strong></div><div class="screening-status-body"><div class="screening-section-title">Applicant Information / بيانات الطالب</div><h2 id="studentPortalName" style="margin:8px 0;font-size:25px">—</h2><div id="studentPortalNumber" class="screening-student-number">Student Number: —</div><p id="studentPortalMessage" class="screening-admin-message small"></p><div class="screening-section-title">Preferences List / قائمة الرغبات</div><div id="studentPortalPreferences" class="screening-preferences"></div><div class="screening-section-title">Applicant & Guardian Details / تفاصيل الطالب وولي الأمر</div><div id="studentPortalDetails" class="screening-details"></div><p id="studentPortalAdmission" class="screening-admission"></p></div></div><button class="btn outline" id="accountLogout" data-i18n="signOut">Fita daga asusu</button></div>
    </section>
   </main>
  </div>
@@ -371,13 +430,31 @@ async function loadStudentPortal(){
   }
   if(!x){$("studentPortalStatus").textContent="Babu rajistar screening da aka samu a wannan asusun.";$("studentPortalMessage").textContent="";$("studentPortalDetails").textContent="";$("studentPortalAdmission").textContent="";$("studentPortalNumber").textContent="Student Number: —";return}
   const labels={pending:"UNDER REVIEW / Ana duba takardun rajista",accepted:"ADMITTED / An amince da ɗalibi",rejected:"REJECTED / Ba a amince ba",correction:"CORRECTION REQUIRED / A gyara bayanai"};
+  const stageMap={pending:{count:"1/7 stages completed",width:"14.28%",name:"Educational Institution Review"},accepted:{count:"7/7 stages completed",width:"100%",name:"Application Approved"},rejected:{count:"7/7 stages completed",width:"100%",name:"Application Closed"},correction:{count:"2/7 stages completed",width:"28.56%",name:"Correction Required"}};
+  const stage=stageMap[x.status]||stageMap.pending;
+  $("studentPortalApplicationId").textContent=applicationId||x.applicationId||"—";
+  const submittedAt=x.createdAt&&x.createdAt.toDate?x.createdAt.toDate():null;
+  $("studentPortalSubmitted").textContent="◷ "+(submittedAt?submittedAt.toLocaleString():"Submission date unavailable");
+  $("studentPortalLevel").textContent="♧ "+(x.classLevel||"Class not specified");
+  $("studentPortalCountry").textContent="⚑ "+(x.country||"Nigeria");
+  $("studentPortalStageCount").textContent=stage.count;
+  $("studentPortalStageBar").style.width=stage.width;
+  $("studentPortalStageName").textContent=stage.name;
+  const pref=$("studentPortalPreferences");pref.innerHTML="";
+  const pc=document.createElement("div");pc.className="screening-preference-card";
+  const accent=document.createElement("span");accent.className="screening-preference-accent";
+  const pd=document.createElement("div");const ps=document.createElement("small");ps.textContent="SELECTED CLASS / AJIN DA AKA ZAƁA";
+  const pn=document.createElement("strong");pn.textContent=x.classLevel||"No class preference recorded";
+  const pb=document.createElement("span");pb.textContent=x.status==="accepted"?"ADMITTED":x.status==="rejected"?"CLOSED":"Under Review";
+  pd.append(ps,pn,pb);pc.append(accent,pd);pref.appendChild(pc);
   $("studentPortalName").textContent=x.studentName||"Student";$("accountName").textContent=x.studentName||user.displayName||"Student";
   $("studentPortalNumber").textContent="Student Number: "+(x.studentNumber||x.admissionNumber||"Pending number");
   $("studentPortalStatus").textContent=labels[x.status]||x.status||"UNDER REVIEW";
-  $("studentPortalStatus").className="status-badge "+(x.status==="accepted"?"accepted":x.status==="rejected"?"rejected":"");
+  $("studentPortalStatus").className="status-badge screening-status-pill "+(x.status==="accepted"?"accepted":x.status==="rejected"?"rejected":"");
   $("studentPortalMessage").textContent=x.adminMessage||"";
-  $("studentPortalDetails").textContent=[["Student",x.studentName],["Date of birth",x.dateOfBirth],["Gender",x.gender],["Address",x.address],["Languages",x.languages],["Previous school",x.previousSchool],["Previous class",x.previousClass],["Applying class",x.classLevel],["Guardian",x.guardianName],["Guardian occupation",x.guardianOccupation],["Guardian phone",x.guardianPhone],["Second guardian phone",x.guardianPhone2],["Guardian address",x.guardianAddress],["Health condition",x.hasMedicalCondition],["Health details",x.medicalDetails],["Passport",x.passportUrl?"Uploaded":"Not uploaded"]].filter(([,v])=>v!==undefined&&v!==null&&v!=="").map(([k,v])=>k+": "+v).join("\n");
-  $("studentPortalDetails").style.cssText="font-size:16px;line-height:1.9;white-space:pre-wrap";
+  const detailRows=[["Student",x.studentName],["Date of birth",x.dateOfBirth],["Gender",x.gender],["Address",x.address],["Languages",x.languages],["Previous school",x.previousSchool],["Previous class",x.previousClass],["Applying class",x.classLevel],["Guardian",x.guardianName],["Guardian occupation",x.guardianOccupation],["Guardian phone",x.guardianPhone],["Second guardian phone",x.guardianPhone2],["Guardian address",x.guardianAddress],["Health condition",x.hasMedicalCondition],["Health details",x.medicalDetails],["Passport",x.passportUrl?"Uploaded":"Not uploaded"]].filter(([,v])=>v!==undefined&&v!==null&&v!=="");
+  const detailRoot=$("studentPortalDetails");detailRoot.innerHTML="";
+  detailRows.forEach(([label,value])=>{const item=document.createElement("div");item.className="screening-detail";const lab=document.createElement("small");lab.textContent=label;const val=document.createElement("strong");val.textContent=String(value);item.append(lab,val);detailRoot.appendChild(item)});
   $("studentPortalAdmission").textContent=[x.assignedClass||x.classLevel,x.section,x.term,x.admissionNumber?"Admission No: "+x.admissionNumber:""].filter(Boolean).join(" · ");
  }catch(e){console.warn("Student application status",e);$("studentPortalStatus").textContent="An aika screening. Ana buƙatar izinin karanta matsayin rajista a Firestore Rules."}
 }
@@ -413,8 +490,8 @@ function facebookLiveData(raw){
  }catch(e){return null}
 }
 function renderLiveArchive(items){const root=$("liveArchiveList");if(!root)return;root.innerHTML="";if(!Array.isArray(items)||!items.length){root.innerHTML='<div class="empty">No saved recordings yet.</div>';return}items.slice().sort((a,b)=>(b.endedAt||"").localeCompare(a.endedAt||"")).forEach((item,index)=>{const card=document.createElement("article");card.className="media-card";const title=document.createElement("div");title.className="media-caption";title.textContent=item.title||"School Live Recording";card.appendChild(title);const date=document.createElement("p");date.className="small";date.style.padding="0 11px";date.textContent=item.endedAt?"Ended: "+new Date(item.endedAt).toLocaleString():"Saved recording";card.appendChild(date);const replayData=facebookLiveData(item.sourceUrl||"");if(replayData){const frame=document.createElement("iframe");frame.src=replayData.embed;frame.title=item.title||"Facebook Live replay";frame.loading="lazy";frame.allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share";frame.allowFullscreen=true;frame.style.cssText="width:100%;aspect-ratio:16/9;border:0;background:#111";card.appendChild(frame)}if(adminUser()){const del=document.createElement("button");del.className="action";del.style.margin="0 11px 11px";del.textContent="Delete";del.onclick=async()=>{if(!confirm("Delete this saved replay link?"))return;try{const ref=db.collection("schoolLive").doc("current");const snap=await ref.get();const arr=(snap.data()?.archives||[]).filter(a=>a.sourceUrl!==item.sourceUrl);await ref.update({archives:arr});renderLiveArchive(arr)}catch(e){alert("Could not remove recording: "+e.message)}};card.appendChild(del)}root.appendChild(card)})}
-function listenLive(){if(unsubLive)unsubLive();unsubLive=db.collection("schoolLive").doc("current").onSnapshot(doc=>{const x=doc.exists?doc.data():{};const liveData=facebookLiveData(x.sourceUrl||"");const active=!!x.isLive&&!!liveData;$("liveTitle").textContent="Abi Ayyubal Ansari Smart School";$("liveStatus").textContent=active?"🔴 LIVE NOW":"No live stream is active right now.";$("copyLiveLinkBtn").classList.toggle("hidden",!active);$("copyLiveLinkBtn").onclick=async()=>{try{await navigator.clipboard.writeText(liveData.canonical);$("copyLiveLinkBtn").textContent="✓ Link copied"}catch(e){window.prompt("Copy school live link:",liveData.canonical)}};$("livePlayerWrap").classList.toggle("hidden",!active);$("liveFallback").classList.toggle("hidden",active);if(active){$("livePlayer").src=liveData.embed}else{$("livePlayer").src=""}renderLiveArchive(x.archives||[]);if(adminUser()){$("liveAdminTitle").value=x.title||"";$("liveAdminUrl").value=x.sourceUrl||"";$("liveEnabled").checked=!!x.isLive}},err=>{console.error("Live listener",err);$("liveStatus").textContent="Unable to load live settings. Check Firestore Rules."})}
-$("liveForm").onsubmit=async e=>{e.preventDefault();if(!adminUser())return;const sourceUrl=$("liveAdminUrl").value.trim(),liveData=facebookLiveData(sourceUrl);if(!liveData){$("liveAdminStatus").textContent="Please enter a valid Facebook Live or Facebook video URL.";return}const b=e.target.querySelector('button[type="submit"]');b.disabled=true;$("liveAdminStatus").textContent="Saving...";try{await db.collection("schoolLive").doc("current").set({title:$("liveAdminTitle").value.trim(),sourceUrl,embedUrl:liveData.embed,isLive:$("liveEnabled").checked,provider:"facebook",updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:user.uid},{merge:true});$("liveAdminStatus").textContent="Facebook Live settings saved."}catch(err){$("liveAdminStatus").textContent="Save failed: "+err.message}finally{b.disabled=false}};
+function listenLive(){if(unsubLive)unsubLive();unsubLive=db.collection("schoolLive").doc("current").onSnapshot(doc=>{const x=doc.exists?doc.data():{};const liveData=facebookLiveData(x.sourceUrl||"");const active=!!x.isLive&&!!liveData;$("liveTitle").textContent="Abi Ayyubal Ansari Smart School";$("liveStatus").textContent=active?"🔴 LIVE NOW":"No live stream is active right now.";$("copyLiveLinkBtn").classList.toggle("hidden",!active);$("copyLiveLinkBtn").onclick=async()=>{try{await navigator.clipboard.writeText(liveData.canonical);$("copyLiveLinkBtn").textContent="✓ Link copied"}catch(e){window.prompt("Copy school live link:",liveData.canonical)}};$("livePlayerWrap").classList.toggle("hidden",!active);$("liveFallback").classList.toggle("hidden",active);if(active){$("livePlayer").src=liveData.embed}else{$("livePlayer").src=""}renderLiveArchive(x.archives||[]);if(adminUser()){$("liveAdminTitle").value=x.title||"";$("liveAdminUrl").value=x.sourceUrl||"";$("liveEnabled").checked=!!x.isLive;const announcement=x.announcement||"📢 ABI AYYUBAL ANSARI SMART SCHOOL — Ana sanar da iyaye da ɗalibai su bibiyi darussa, halartar aji, da saƙonnin hukuma domin samun ingantaccen ilimi da tarbiyya.";const track=$("liveAnnouncementText");if(track)track.textContent=announcement;if($("liveAnnouncementInput"))$("liveAnnouncementInput").value=x.announcement||""}},err=>{console.error("Live listener",err);$("liveStatus").textContent="Unable to load live settings. Check Firestore Rules."})}
+$("liveForm").onsubmit=async e=>{e.preventDefault();if(!adminUser())return;const sourceUrl=$("liveAdminUrl").value.trim(),liveData=facebookLiveData(sourceUrl);if(!liveData){$("liveAdminStatus").textContent="Please enter a valid Facebook Live or Facebook video URL.";return}const b=e.target.querySelector('button[type="submit"]');b.disabled=true;$("liveAdminStatus").textContent="Saving...";try{await db.collection("schoolLive").doc("current").set({title:$("liveAdminTitle").value.trim(),sourceUrl,embedUrl:liveData.embed,isLive:$("liveEnabled").checked,provider:"facebook",announcement:$("liveAnnouncementInput").value.trim(),updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:user.uid},{merge:true});$("liveAdminStatus").textContent="Facebook Live settings saved."}catch(err){$("liveAdminStatus").textContent="Save failed: "+err.message}finally{b.disabled=false}};
 $("liveStopBtn").onclick=async()=>{if(!adminUser())return;try{const ref=db.collection("schoolLive").doc("current"),snap=await ref.get(),x=snap.exists?snap.data():{},url=x.sourceUrl||$("liveAdminUrl").value.trim();const archive=facebookLiveData(url);const archives=Array.isArray(x.archives)?x.archives.slice():[];if(archive&&url&&!archives.some(a=>a.sourceUrl===url)){archives.push({title:x.title||$("liveAdminTitle").value.trim()||"School Live Recording",sourceUrl:url,endedAt:new Date().toISOString()})}await ref.set({isLive:false,archives,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:user.uid},{merge:true});$("liveEnabled").checked=false;$("liveAdminStatus").textContent="Live ended and its replay link was saved in the recordings archive."}catch(err){$("liveAdminStatus").textContent="Could not end live: "+err.message}};
 
 async function loadCounts(){try{const [a,p,m]=await Promise.all([db.collection("studentApplications").get(),db.collection("schoolPosts").get(),db.collection("schoolMedia").get()]);$("studentCount").textContent=a.size;$("postCount").textContent=p.size;$("mediaCount").textContent=m.size}catch(e){console.warn(e)}}
