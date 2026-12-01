@@ -425,11 +425,13 @@ async function loadStudentPortal(){
    });
    application=sorted[0].data();applicationId=sorted[0].id;
   }
-  if(!x&&application)x=application;
-  else if(x&&application){
-   x={...x,...application};
-   // The application is the authoritative record for admission status and student number.
-   // This prevents an older profile from overwriting the latest Admin decision.
+  if(application){
+   x={...(x||{}),...application};
+   // A submitted application is authoritative for screening status and admission number.
+  }else if(!(x&&x.status==="accepted"&&/^\\d{13}$/.test(String(x.studentNumber||"")))){
+   // A profile alone is not proof that a screening application was submitted.
+   // Keep only verified legacy admitted profiles with a valid 13-digit student number.
+   x=null;
   }
   if(!x){$("studentPortalStatus").textContent="NO SCREENING APPLICATION / Ba a yi screening ba";$("studentPortalStatus").style.display="inline-flex";$("studentPortalStatus").className="status-badge screening-status-pill";$("studentPortalMessage").textContent="Ba ka aika da screening application ba tukuna. Ka cika fom ɗin rajista domin makaranta ta duba bayananka.";$("studentPortalName").textContent="No application submitted";$("studentPortalSubmitted").textContent="";$("studentPortalLevel").textContent="";$("studentPortalCountry").textContent="";$("studentPortalStageCount").textContent="Not started";$("studentPortalStageName").textContent="Screening has not been submitted";$("studentPortalStageBar").style.width="0%";$("studentPortalNumber").textContent="";$("studentPortalPreferences").innerHTML="";$("studentPortalDetails").innerHTML="";$("studentPortalAdmission").textContent="";$("studentPortalApplicationId").textContent="—";return}
   const labels={pending:"UNDER REVIEW / Ana duba takardun rajista",accepted:"ADMITTED / An amince da ɗalibi",rejected:"REJECTED / Ba a amince ba",correction:"CORRECTION REQUIRED / A gyara bayanai"};
