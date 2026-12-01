@@ -438,7 +438,7 @@ async function loadStudentPortal(){
   const labels={pending:"UNDER REVIEW / Ana duba takardun rajista",accepted:"ADMITTED / An amince da ɗalibi",rejected:"REJECTED / Ba a amince ba",correction:"CORRECTION REQUIRED / A gyara bayanai"};
   const stageMap={pending:{count:"1/7 stages completed",width:"14.28%",name:"Educational Institution Review"},accepted:{count:"7/7 stages completed",width:"100%",name:"Application Approved"},rejected:{count:"7/7 stages completed",width:"100%",name:"Application Closed"},correction:{count:"2/7 stages completed",width:"28.56%",name:"Correction Required"}};
   const stage=stageMap[x.status]||stageMap.pending;
-  $("studentPortalApplicationId").textContent=x.studentNumber||x.admissionNumber||"—";
+  $("studentPortalApplicationId").textContent=officialApplicationNumber;
   const submittedAt=x.createdAt&&x.createdAt.toDate?x.createdAt.toDate():null;
   $("studentPortalSubmitted").textContent="◷ "+(submittedAt?submittedAt.toLocaleString():"Submission date unavailable");
   $("studentPortalLevel").textContent="♧ "+(x.classLevel||"Class not specified");
@@ -453,8 +453,9 @@ async function loadStudentPortal(){
   const pn=document.createElement("strong");pn.textContent=x.classLevel||"No class preference recorded";
   const pb=document.createElement("span");pb.textContent=x.status==="accepted"?"ADMITTED":x.status==="rejected"?"CLOSED":"Under Review";
   pd.append(ps,pn,pb);pc.append(accent,pd);pref.appendChild(pc);
+  const officialApplicationNumber=/^\\d{13}$/.test(String(x.studentNumber||""))?String(x.studentNumber):String(submittedAt?submittedAt.getTime():Date.now());
   $("studentPortalName").textContent=x.studentName||"Student";$("accountName").textContent=x.studentName||user.displayName||"Student";
-  $("studentPortalNumber").textContent="Student Number: "+(x.studentNumber||x.admissionNumber||"Pending number");
+  $("studentPortalNumber").textContent="Student Number: "+(x.admissionNumber||officialApplicationNumber);
   $("studentPortalStatus").textContent=labels[x.status]||x.status||"UNDER REVIEW";
   $("studentPortalStatus").className="status-badge screening-status-pill "+(x.status==="accepted"?"accepted":x.status==="rejected"?"rejected":"");
   $("studentPortalMessage").textContent=x.adminMessage||"";
@@ -489,7 +490,7 @@ function listenMedia(){if(unsubMedia)unsubMedia();unsubMedia=db.collection("scho
  const actions=document.createElement("div");actions.className="media-actions";const likes=Array.isArray(m.likes)?m.likes:[];const like=document.createElement("button");like.className="action"+(user&&likes.includes(user.uid)?" liked":"");like.textContent="♡ Like · "+likes.length;like.onclick=async()=>{if(!user){alert("Shiga asusunka domin yin Like.");return}try{await d.ref.update({likes:likes.includes(user.uid)?firebase.firestore.FieldValue.arrayRemove(user.uid):firebase.firestore.FieldValue.arrayUnion(user.uid)})}catch(e){alert("Like bai yi nasara ba: "+e.message)}};actions.appendChild(like);
  const dl=document.createElement("a");dl.className="action";dl.href=m.url||"#";dl.target="_blank";dl.rel="noopener";dl.setAttribute("download",m.originalName||"abi-ayyub-media");dl.textContent="⬇ Sauke / Buɗe";actions.appendChild(dl);
  const share=document.createElement("button");share.className="action";share.textContent="↗ Share";share.onclick=async()=>{const data={title:m.caption||"ABI AYYUB PORTAL",text:m.caption||"Media daga ABI AYYUBAL ANSARI SMART SCHOOL",url:m.url};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(m.url);alert("An kwafi link.")}}catch(e){}};actions.appendChild(share);
- const comment=document.createElement("button");comment.className="action";comment.textContent="💬 Comments";comment.onclick=async()=>{const text=prompt("Rubuta comment:");if(!text||!text.trim())return;if(!user){alert("Shiga asusunka domin yin comment.");return}try{await d.ref.collection("comments").add({uid:user.uid,authorName:getDisplayName(),text:text.trim().slice(0,500),createdAt:firebase.firestore.FieldValue.serverTimestamp()});alert("An aika comment.")}catch(e){alert("Comment bai tafi ba: "+e.message)}};actions.appendChild(comment);
+ const comment=document.createElement("button");comment.className="action";comment.textContent="💬 Comments";comment.onclick=async()=>{try{const snap=await d.ref.collection("comments").orderBy("createdAt","desc").limit(20).get();const lines=snap.docs.map(c=>{const v=c.data();return (v.authorName||"User")+": "+v.text});const existing=lines.length?lines.join("\\n"):"Babu comments tukuna.";const text=prompt("Comments na wannan media (sabo a sama):\\n"+existing+"\\n\\nRubuta sabon comment (bar fanko don fita):");if(!text||!text.trim())return;if(!user){alert("Shiga asusunka domin yin comment.");return}await d.ref.collection("comments").add({uid:user.uid,authorName:getDisplayName(),text:text.trim().slice(0,500),createdAt:firebase.firestore.FieldValue.serverTimestamp()});alert("An aika comment.")}catch(e){alert("Comments ba su buɗe ba: "+e.message)}};actions.appendChild(comment);
  if(adminUser()){const del=document.createElement("button");del.className="action";del.textContent="🗑 Goge";del.onclick=async()=>{if(confirm("A goge wannan media?"))await d.ref.delete()};actions.appendChild(del)}card.appendChild(actions);grid.appendChild(card)})
  }
  window.renderMediaItems=renderItems;
