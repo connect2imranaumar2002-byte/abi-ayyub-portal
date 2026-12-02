@@ -415,6 +415,7 @@ $("screeningForm").onsubmit=async e=>{
   // Save the application only. Admin creates/updates the protected student profile
   // after reviewing it; students are not allowed to write studentProfiles in Firestore Rules.
   await appRef.set(application);
+  renderStudentApplication({...application,createdAt:new Date()});
   e.target.reset();selectedPassport=null;$("passportCamera").value="";$("passportGallery").value="";$("passportPreview").removeAttribute("src");$("passportPreviewWrap").classList.add("hidden");
   $("screeningStatus").textContent="Application submitted successfully. / تم إرسال الاستمارة بنجاح.";
   loadCounts();if(adminUser())loadApplications();
