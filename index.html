@@ -432,7 +432,7 @@ function renderStudentApplication(x){
  const stageMap={pending:{count:"1/7 stages completed",width:"14.28%",name:"Educational Institution Review"},accepted:{count:"7/7 stages completed",width:"100%",name:"Application Approved"},rejected:{count:"7/7 stages completed",width:"100%",name:"Application Closed"},correction:{count:"2/7 stages completed",width:"28.56%",name:"Correction Required"}};
  const statusKey=["pending","accepted","rejected","correction"].includes(x.status)?x.status:"pending";
  const stage=stageMap[statusKey],submittedAt=x.createdAt&&x.createdAt.toDate?x.createdAt.toDate():null;
- const number=/^\\d{13}$/.test(String(x.studentNumber||""))?String(x.studentNumber):"";
+ const number=/^\d{13}$/.test(String(x.studentNumber||""))?String(x.studentNumber):"";
  const admitted=statusKey==="accepted";
  $("studentPortalNumberLabel").textContent=admitted?"STUDENT NUMBER":"STUDENT NUMBER WILL APPEAR AFTER ADMISSION";
  $("studentPortalApplicationId").textContent=admitted?(number||"Pending assignment"):"—";
