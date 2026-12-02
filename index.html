@@ -315,7 +315,7 @@ main{padding:clamp(16px,2.4vw,34px)}
     </div>
     <div class="panel" style="margin-bottom:14px"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>📂 Ma’ajiyar makaranta</b><span class="small" id="mediaCount">0</span></div><div id="mediaBreadcrumb" class="small" style="margin:10px 0">Ma’ajiyar farko</div><div id="mediaFolderGrid" class="media-grid"></div><button class="action hidden" id="mediaBackBtn" type="button">← Komawa ga dukkan folder</button></div>
     <div class="form-grid"><div class="field"><label for="mediaFilter">Nau’in fayil</label><select id="mediaFilter"><option value="all">Duka</option><option value="photo">Hotuna</option><option value="video">Bidiyo</option><option value="audio">Audio / Nasheed / Al-Qur'ani</option></select></div></div>
-    <div id="mediaGrid" class="media-grid"><div class="empty">Ana lodawa...</div></div>
+    <div id="mediaGrid" class="media-grid"><div class="empty">Zaɓi folder domin ganin fayiloli.</div></div>
    </section>   <section id="page-live" class="page hidden">
     <div class="page-head"><div><h2>🎬 School Live Video</h2><p>Watch the school’s live lesson or announcement here.</p></div></div>
     <div class="panel">
@@ -532,9 +532,20 @@ function renderMediaFolders(){
 }
 function listenMedia(){
  if(unsubMedia)unsubMedia();
- unsubMedia=mediaStore().collection("schoolMedia").onSnapshot(s=>{
-  mediaFolderCache=s.docs.map(d=>({id:d.id,...d.data()}));renderMediaFolders();
- },e=>{$("mediaFolderGrid").innerHTML='<div class="empty">Ba a iya buɗe folders ba: '+(e.code||e.message)+'</div>';$("mediaFolderStatus").textContent="Kuskuren karanta ma’ajiya: "+(e.code||e.message);console.error(e)});
+ const store=mediaStore();
+ $("mediaFolderGrid").innerHTML='<div class="empty">Ana duba ma’ajiyar folders...</div>';
+ $("mediaGrid").innerHTML='<div class="empty">Zaɓi folder domin ganin fayiloli.</div>';
+ unsubMedia=store.collection("schoolMedia").onSnapshot(snapshot=>{
+  mediaFolderCache=snapshot.docs.map(d=>({id:d.id,...d.data()}));
+  renderMediaFolders();
+  $("mediaFolderStatus").textContent="";
+ },error=>{
+  console.error("School media storage read failed:",error);
+  const message=(error.code||"error")+": "+(error.message||"Ba a iya karanta ma’ajiya ba.");
+  $("mediaFolderGrid").innerHTML='<div class="empty">An kasa buɗe ma’ajiyar folders. '+message+'</div>';
+  $("mediaGrid").innerHTML='<div class="empty">An kasa loda fayiloli saboda matsalar ma’ajiya. '+message+'</div>';
+  $("mediaFolderStatus").textContent="Matsalar ma’ajiya: "+message;
+ });
 }
 $("mediaBackBtn").onclick=()=>{activeMediaFolder="";$("mediaBreadcrumb").textContent="Ma’ajiya ta farko";$("mediaBackBtn").classList.add("hidden");$("mediaUploadPanel").classList.add("hidden");$("mediaStatus").textContent="Zaɓi folder domin ƙara fayiloli.";renderMediaItems()};
 $("mediaFilter").onchange=renderMediaItems;
