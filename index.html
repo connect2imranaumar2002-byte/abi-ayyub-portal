@@ -303,19 +303,18 @@ main{padding:clamp(16px,2.4vw,34px)}
    </section>
 
    <section id="page-media" class="page hidden">
-    <div class="page-head"><div><h2 data-i18n="mediaTitle">Media ta Makaranta</h2><p>Ma’ajiyar makaranta kamar File Manager na Android: shiga folder, saurara, kallo ko sauke fayiloli.</p></div></div>
+    <div class="page-head"><div><h2 data-i18n="mediaTitle">Media ta Makaranta</h2><p>Zaɓi hoto, bidiyo ko sauti kai tsaye. Kowanne yana da filin rubutu mara iyakar tsawo.</p></div></div>
     <div id="adminMediaBox" class="panel admin-box hidden" style="margin-bottom:15px">
-     <h3>📁 Gudanar da ma’ajiyar media (Admin)</h3>
-     <div class="field"><label for="mediaFolder">Sunan sabon folder</label><input id="mediaFolder" maxlength="80" placeholder="Misali: Al-Qur'ani Complete, Shadubiya Complete, Jazariyya, Nasheeds"><button class="action" type="button" id="createMediaFolder" style="margin-top:8px">＋ Ƙirƙiri folder</button><div id="mediaFolderStatus" class="status" role="status" aria-live="polite" style="display:block;margin-top:8px"></div></div>
-     <form id="mediaForm" style="margin-top:16px"><div id="mediaUploadPanel" class="hidden"><div class="field"><label for="mediaFolderChoice">Folder da aka buɗe</label><select id="mediaFolderChoice" required><option value="">Zaɓi folder</option></select></div>
-      <div class="form-grid"><div class="field"><label for="mediaCategory">Nau’in fayil</label><select id="mediaCategory" required><option value="audio">Audio / Al-Qur'ani / Nasheed</option><option value="video">Bidiyo / Darasi</option><option value="photo">Hotuna</option></select></div><div class="field"><label for="mediaFile">Zaɓi fayiloli (ana iya zaɓar da yawa)</label><input id="mediaFile" type="file" accept="audio/*" multiple required></div></div>
-      <div class="field"><label for="mediaCaption">Bayani ko taken fayil</label><input id="mediaCaption" maxlength="180" placeholder="Misali: Suratul Baqara — cikakke"></div>
-      <button class="btn" id="uploadBtn" type="submit">⬆ Ɗora cikin folder</button><div class="status" id="mediaStatus"></div></div>
-     </form>
+     <h3>⬆ Ɗora hotuna, bidiyo da music (Admin)</h3>
+     <div class="form-grid">
+      <form id="photoUploadForm" class="panel" style="margin:0"><h3>🖼️ Hotuna</h3><div class="field"><label for="photoFiles">Zaɓi hotuna</label><input id="photoFiles" type="file" accept="image/*" multiple required></div><div class="field"><label for="photoCaption">Rubutu / Bayanin hotuna</label><textarea id="photoCaption" rows="5" placeholder="Rubuta duk bayanin da kake so..." style="width:100%;min-height:130px;resize:vertical"></textarea></div><button class="btn" type="submit" id="photoUploadBtn">⬆ Ɗora hotuna</button><div class="status" id="photoUploadStatus" aria-live="polite"></div></form>
+      <form id="videoUploadForm" class="panel" style="margin:0"><h3>🎬 Bidiyo</h3><div class="field"><label for="videoFiles">Zaɓi bidiyo</label><input id="videoFiles" type="file" accept="video/*" multiple required></div><div class="field"><label for="videoCaption">Rubutu / Bayanin bidiyo</label><textarea id="videoCaption" rows="5" placeholder="Rubuta duk bayanin da kake so..." style="width:100%;min-height:130px;resize:vertical"></textarea></div><button class="btn" type="submit" id="videoUploadBtn">⬆ Ɗora bidiyo</button><div class="status" id="videoUploadStatus" aria-live="polite"></div></form>
+      <form id="audioUploadForm" class="panel" style="margin:0"><h3>🎵 Music / Audio</h3><div class="field"><label for="audioFiles">Zaɓi music ko sauti</label><input id="audioFiles" type="file" accept="audio/*" multiple required></div><div class="field"><label for="audioCaption">Rubutu / Bayanin music</label><textarea id="audioCaption" rows="5" placeholder="Rubuta duk bayanin da kake so..." style="width:100%;min-height:130px;resize:vertical"></textarea></div><button class="btn" type="submit" id="audioUploadBtn">⬆ Ɗora music</button><div class="status" id="audioUploadStatus" aria-live="polite"></div></form>
+     </div>
     </div>
-    <div class="panel" style="margin-bottom:14px"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>📂 Ma’ajiyar makaranta</b><span class="small" id="mediaCount">0</span></div><div id="mediaBreadcrumb" class="small" style="margin:10px 0">Ma’ajiyar farko</div><div id="mediaFolderGrid" class="media-grid"></div><button class="action hidden" id="mediaBackBtn" type="button">← Komawa ga dukkan folder</button></div>
-    <div class="form-grid"><div class="field"><label for="mediaFilter">Nau’in fayil</label><select id="mediaFilter"><option value="all">Duka</option><option value="photo">Hotuna</option><option value="video">Bidiyo</option><option value="audio">Audio / Nasheed / Al-Qur'ani</option></select></div></div>
-    <div id="mediaGrid" class="media-grid"><div class="empty">Zaɓi folder domin ganin fayiloli.</div></div>
+    <div class="panel" style="margin-bottom:14px"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>🗂️ Dukkan ma’ajiyar media</b><span class="small" id="mediaCount">0</span></div></div>
+    <div class="form-grid"><div class="field"><label for="mediaFilter">Nau’in fayil</label><select id="mediaFilter"><option value="all">Duka</option><option value="photo">Hotuna</option><option value="video">Bidiyo</option><option value="audio">Music / Audio</option></select></div></div>
+    <div id="mediaGrid" class="media-grid"><div class="empty">Ana haɗawa da ma’ajiyar media...</div></div>
    </section>   <section id="page-live" class="page hidden">
     <div class="page-head"><div><h2>🎬 School Live Video</h2><p>Watch the school’s live lesson or announcement here.</p></div></div>
     <div class="panel">
@@ -486,103 +485,59 @@ $("stopStudentRecording").onclick=()=>{if(studentRecorder&&studentRecorder.state
 $("saveStudentVideo").onclick=async()=>{if(!adminUser()||!studentRecorderBlob||studentRecorderSaved)return;const name=$("recordStudentName").value.trim();if(!name){recordingStatus("Saka sunan ɗalibi.");return}const marks={hadda:$("markHadda").value,tajweed:$("markTajweed").value,sauti:$("markSauti").value,natsuwa:$("markNatsuwa").value};for(const v of Object.values(marks)){if(v!==""&&(+v<0||+v>100)){recordingStatus("Maki dole su kasance tsakanin 0 zuwa 100.");return}}if(!$("studentEffort").value){recordingStatus("Zaɓi Yes ko No a Student effort.");return}const btn=$("saveStudentVideo");btn.disabled=true;try{recordingStatus("Ana loda bidiyon zuwa Cloudinary...");const fd=new FormData();fd.append("file",studentRecorderBlob,"student-"+Date.now()+".webm");fd.append("upload_preset","school_media");fd.append("folder","school_media/student-recordings");const response=await fetch("https://api.cloudinary.com/v1_1/vya2ucjl/video/upload",{method:"POST",body:fd});const result=await response.json();if(!response.ok)throw new Error(result.error?.message||"Cloudinary upload failed");const doc={studentName:name,videoUrl:result.secure_url,publicId:result.public_id||"",durationSeconds:result.duration||null,format:result.format||"webm",mimeType:studentRecorderBlob.type,bytes:result.bytes||studentRecorderBlob.size,marks:Object.fromEntries(Object.entries(marks).map(([k,v])=>[k,v===""?null:Number(v)])),studentEffort:$("studentEffort").value,effortNotes:$("effortNotes").value.trim(),createdAt:firebase.firestore.FieldValue.serverTimestamp(),createdBy:user.uid};await db.collection("studentRecordings").add(doc);studentRecorderSaved=true;$("nextStudentRecording").disabled=false;recordingStatus("An adana bidiyon "+name+" cikin nasara. Danna NEXT STUDENT domin fara wani sabon bidiyo.");listenStudentRecordings()}catch(e){recordingStatus("An kasa adanawa: "+e.message);btn.disabled=false}};
 $("nextStudentRecording").onclick=()=>{if(!studentRecorderSaved){recordingStatus("Da farko ka adana bidiyon ɗalibin da ka gama.");return}if(studentRecorderObjectUrl)URL.revokeObjectURL(studentRecorderObjectUrl);studentRecorderObjectUrl=null;studentRecorderBlob=null;studentRecorderChunks=[];studentRecorderSaved=false;["recordStudentName","markHadda","markTajweed","markSauti","markNatsuwa","effortNotes"].forEach(id=>$(id).value="");$("studentEffort").value="";$("studentRecordPreview").removeAttribute("src");$("studentRecordPreview").srcObject=null;$("studentRecordPreview").style.display="none";$("saveStudentVideo").disabled=true;$("nextStudentRecording").disabled=true;$("startStudentRecording").disabled=false;recordingStatus("A shirye don ɗaukar bidiyon ɗalibi na gaba.")};
 function listenStudentRecordings(){if(!adminUser())return;if(unsubStudentRecordings)unsubStudentRecordings();unsubStudentRecordings=db.collection("studentRecordings").orderBy("createdAt","desc").limit(100).onSnapshot(s=>{const root=$("studentRecordingList");root.innerHTML="";if(s.empty){root.innerHTML='<div class="empty">No student recordings yet.</div>';return}s.forEach(d=>{const x=d.data(),card=document.createElement("article");card.className="media-card";const title=document.createElement("div");title.className="media-caption";title.textContent=x.studentName||"Student";card.appendChild(title);const video=document.createElement("video");video.src=x.videoUrl||"";video.controls=true;video.playsInline=true;video.preload="metadata";card.appendChild(video);const note=document.createElement("p");note.className="small";note.style.padding="0 11px";note.textContent="Hadda: "+(x.marks?.hadda??"—")+" · Tajweed: "+(x.marks?.tajweed??"—")+" · Sauti: "+(x.marks?.sauti??"—")+" · Natsuwa: "+(x.marks?.natsuwa??"—")+" · Effort: "+(x.studentEffort||"—")+(x.effortNotes?" · "+x.effortNotes:"");card.appendChild(note);const link=document.createElement("a");link.className="action";link.href=x.videoUrl||"#";link.target="_blank";link.rel="noopener";link.textContent="⬇ Download / Open";card.appendChild(link);const del=document.createElement("button");del.className="action";del.textContent="🗑 Delete record";del.onclick=async()=>{if(!confirm("Delete this recording record? Cloudinary file may remain until deleted from Cloudinary."))return;try{await d.ref.delete()}catch(e){alert("Delete failed: "+e.message)}};card.appendChild(del);root.appendChild(card)})},e=>{console.error(e);$("studentRecordingList").innerHTML='<div class="empty">Unable to load recordings. Check Firestore Rules.</div>'})}
-function mediaCategory(m){if(m.category==="nasheed")return "audio";if(m.category)return m.category;if(m.kind==="audio")return "audio";if(m.type==="video")return "video";return "photo"}
-let activeMediaFolder="",mediaFolderCache=[];
+function mediaCategory(m){if(m.category==="nasheed"||m.kind==="audio"||m.category==="audio")return "audio";if(m.type==="video"||m.category==="video")return "video";return "photo"}
+let mediaItemsCache=[];
 function mediaStore(){return adminUser()&&adminAuth?.currentUser?adminDb:mainDb}
 function renderMediaItems(){
  const grid=$("mediaGrid");if(!grid)return;grid.innerHTML="";
  const filter=$("mediaFilter")?.value||"all";
- const items=mediaFolderCache.filter(m=>!m.isFolder&&m.folderName===activeMediaFolder&&(filter==="all"||mediaCategory(m)===filter));
+ const items=mediaItemsCache.filter(m=>m.isFolder!==true&&(filter==="all"||mediaCategory(m)===filter)).sort((a,b)=>{const x=a.createdAt?.toMillis?a.createdAt.toMillis():0,y=b.createdAt?.toMillis?b.createdAt.toMillis():0;return y-x});
  $("mediaCount").textContent=items.length+" fayil";
- if(!activeMediaFolder){grid.innerHTML='<div class="empty">Zaɓi folder domin ganin fayiloli.</div>';return}
- if(!items.length){grid.innerHTML='<div class="empty">Wannan folder babu fayil a ciki tukuna.</div>';return}
+ if(!items.length){grid.innerHTML='<div class="empty">Babu hotuna, bidiyo ko music tukuna.</div>';return}
  items.forEach(m=>{
   const card=document.createElement("article");card.className="media-card";let el;
   if(mediaCategory(m)==="audio"){el=document.createElement("audio");el.controls=true;el.preload="metadata"}
   else if(mediaCategory(m)==="video"){el=document.createElement("video");el.controls=true;el.playsInline=true;el.preload="metadata"}
   else{el=document.createElement("img");el.loading="lazy";el.alt=m.caption||"School photo"}
   el.src=m.url||"";card.appendChild(el);
-  const cap=document.createElement("div");cap.className="media-caption";cap.textContent=m.caption||m.originalName||"ABI AYYUB PORTAL";card.appendChild(cap);
+  const cap=document.createElement("div");cap.className="media-caption";cap.style.whiteSpace="pre-wrap";cap.textContent=m.caption||m.originalName||"ABI AYYUB PORTAL";card.appendChild(cap);
   const actions=document.createElement("div");actions.className="media-actions";
   const dl=document.createElement("a");dl.className="action";dl.href=m.url||"#";dl.target="_blank";dl.rel="noopener";dl.textContent="⬇ Sauke / Buɗe";actions.appendChild(dl);
   const share=document.createElement("button");share.className="action";share.textContent="↗ Share";share.onclick=async()=>{try{if(navigator.share)await navigator.share({title:m.caption||"ABI AYYUB PORTAL",url:m.url});else{await navigator.clipboard.writeText(m.url);alert("An kwafi link.")}}catch(e){}};actions.appendChild(share);
-  if(adminUser()){const del=document.createElement("button");del.className="action";del.textContent="🗑 Goge";del.onclick=async()=>{if(confirm("A goge wannan media?"))try{await mediaStore().collection("schoolMedia").doc(m.id).delete()}catch(e){alert(e.message)}};actions.appendChild(del)}
+  if(adminUser()){const del=document.createElement("button");del.className="action";del.textContent="🗑 Goge";del.onclick=async()=>{if(confirm("A goge wannan media daga ma’ajiya?"))try{await mediaStore().collection("schoolMedia").doc(m.id).delete()}catch(e){alert("Ba a iya gogewa ba: "+e.message)}};actions.appendChild(del)}
   card.appendChild(actions);grid.appendChild(card);
  });
 }
 window.renderMediaItems=renderMediaItems;
-function renderMediaFolders(){
- const root=$("mediaFolderGrid"),select=$("mediaFolderChoice");
- const folders=mediaFolderCache.filter(x=>x.isFolder===true).sort((x,y)=>(x.folderName||"").localeCompare(y.folderName||""));
- root.innerHTML="";
- if(!folders.length)root.innerHTML='<div class="empty">Babu folder tukuna. Ƙirƙiri folder daga akwatin Admin da ke sama.</div>';
- folders.forEach(f=>{
-  const count=mediaFolderCache.filter(x=>!x.isFolder&&x.folderName===f.folderName).length;
-  const card=document.createElement("button");card.type="button";card.className="media-card";card.style.cssText="padding:20px;text-align:left;min-height:110px;border:1px solid var(--line);background:#fff;border-radius:15px;color:var(--ink)";
-  const icon=document.createElement("div");icon.style.fontSize="35px";icon.textContent="📁";
-  const name=document.createElement("b");name.textContent=f.folderName;
-  const sub=document.createElement("div");sub.className="small";sub.textContent=count+" abubuwa";
-  card.append(icon,name,sub);
-  card.onclick=()=>{activeMediaFolder=f.folderName;$("mediaBreadcrumb").textContent="Ma’ajiya / 📁 "+f.folderName;$("mediaBackBtn").classList.remove("hidden");if(adminUser()){$("mediaUploadPanel").classList.remove("hidden");$("mediaFolderChoice").value=f.folderName;$("mediaStatus").textContent="Ana ƙara fayiloli cikin folder: "+f.folderName}renderMediaItems()};
-  root.appendChild(card);
- });
- if(select){const old=select.value;select.innerHTML="";const opt=document.createElement("option");opt.value="";opt.textContent="Zaɓi folder";select.appendChild(opt);folders.forEach(f=>{const o=document.createElement("option");o.value=f.folderName;o.textContent=f.folderName;select.appendChild(o)});if(folders.some(f=>f.folderName===old))select.value=old}
- if(activeMediaFolder&&!folders.some(f=>f.folderName===activeMediaFolder)){activeMediaFolder="";$("mediaBreadcrumb").textContent="Ma’ajiya ta farko";$("mediaBackBtn").classList.add("hidden");$("mediaUploadPanel").classList.add("hidden")}
- renderMediaItems();
-}
 function listenMedia(){
  if(unsubMedia)unsubMedia();
- const store=mediaStore();
- $("mediaFolderGrid").innerHTML='<div class="empty">Ana duba ma’ajiyar folders...</div>';
- $("mediaGrid").innerHTML='<div class="empty">Zaɓi folder domin ganin fayiloli.</div>';
- unsubMedia=store.collection("schoolMedia").onSnapshot(snapshot=>{
-  mediaFolderCache=snapshot.docs.map(d=>({id:d.id,...d.data()}));
-  renderMediaFolders();
-  $("mediaFolderStatus").textContent="";
- },error=>{
-  console.error("School media storage read failed:",error);
-  const message=(error.code||"error")+": "+(error.message||"Ba a iya karanta ma’ajiya ba.");
-  $("mediaFolderGrid").innerHTML='<div class="empty">An kasa buɗe ma’ajiyar folders. '+message+'</div>';
-  $("mediaGrid").innerHTML='<div class="empty">An kasa loda fayiloli saboda matsalar ma’ajiya. '+message+'</div>';
-  $("mediaFolderStatus").textContent="Matsalar ma’ajiya: "+message;
- });
+ unsubMedia=mediaStore().collection("schoolMedia").onSnapshot(snapshot=>{mediaItemsCache=snapshot.docs.map(d=>({id:d.id,...d.data()}));renderMediaItems()},error=>{console.error("School media read:",error);$("mediaGrid").innerHTML='<div class="empty">An kasa buɗe ma’ajiyar media: '+(error.code||error.message)+'</div>'});
 }
-$("mediaBackBtn").onclick=()=>{activeMediaFolder="";$("mediaBreadcrumb").textContent="Ma’ajiya ta farko";$("mediaBackBtn").classList.add("hidden");$("mediaUploadPanel").classList.add("hidden");$("mediaStatus").textContent="Zaɓi folder domin ƙara fayiloli.";renderMediaItems()};
 $("mediaFilter").onchange=renderMediaItems;
-$("mediaCategory").onchange=()=>{$("mediaFile").accept=$("mediaCategory").value==="photo"?"image/*":$("mediaCategory").value==="video"?"video/*":"audio/*"};
-$("createMediaFolder").onclick=async()=>{
- const status=$("mediaFolderStatus"),input=$("mediaFolder"),btn=$("createMediaFolder"),admin=adminAuth&&adminAuth.currentUser;
- if(!adminUser()||!admin){status.textContent="Sai ka fara shiga da Admin ta maɓallin Admin Login.";return}
- const name=input.value.trim().replace(/\\s+/g," ");
- if(!name){status.textContent="Rubuta sunan folder tukuna.";input.focus();return}
- btn.disabled=true;status.textContent="Ana ƙirƙirar sabon folder...";
+async function uploadMediaFiles(kind,files,caption,statusId,buttonId){
+ const status=$(statusId),button=$(buttonId);
+ if(!adminUser()||!adminAuth?.currentUser){status.textContent="Sai ka shiga da Admin kafin ɗora media.";return false}
+ if(!files.length){status.textContent="Zaɓi fayil tukuna.";return false}
+ if(files.some(f=>f.size>100*1024*1024)){status.textContent="Kowane fayil bai kamata ya wuce 100MB ba.";return false}
+ button.disabled=true;let done=0;
  try{
-  const token=await admin.getIdTokenResult(true);
-  if(token.claims.email!==ADMIN_EMAIL||token.claims.email_verified!==true)throw new Error("Email ɗin Admin bai verified ba. Tabbatar da email ɗin a Firebase Authentication.");
-  const id="folder_"+encodeURIComponent(name.toLowerCase()).replace(/%/g,"_");
-  const ref=adminDb.collection("schoolMedia").doc(id),old=await ref.get();
-  if(old.exists){if(old.data().isFolder!==true)throw new Error("Wannan suna yana karo da wani fayil. Zaɓi wani suna.");status.textContent="Folder ɗin ya riga ya wanzu: "+name;return}
-  await ref.set({isFolder:true,folderName:name,category:"all",createdAt:firebase.firestore.FieldValue.serverTimestamp(),createdBy:admin.uid});
-  input.value="";status.textContent="An ƙirƙiri folder cikin nasara: "+name;
- }catch(e){console.error("Folder creation:",e);status.textContent="An kasa ƙirƙirar folder: "+(e.code||e.message)}
- finally{btn.disabled=false}
-};
-$("mediaForm").onsubmit=async e=>{e.preventDefault();if(!adminUser())return;const files=[...$("mediaFile").files],folder=$("mediaFolderChoice").value,category=$("mediaCategory").value;if(!folder){$("mediaStatus").textContent="Da farko zaɓi folder.";return}if(!files.length)return;const valid=files.every(f=>category==="photo"?f.type.startsWith("image/"):category==="video"?f.type.startsWith("video/"):f.type.startsWith("audio/"));if(!valid){$("mediaStatus").textContent="Akwai fayil da bai dace da nau’in da aka zaɓa ba.";return}if(files.some(f=>f.size>100*1024*1024)){$("mediaStatus").textContent="Kowane fayil bai kamata ya wuce 100MB ba.";return}const btn=$("uploadBtn");btn.disabled=true;let done=0;try{for(const file of files){$("mediaStatus").textContent="Ana ɗora "+(done+1)+"/"+files.length+": "+file.name;const resourceType=category==="photo"?"image":"video",fd=new FormData();fd.append("file",file);fd.append("upload_preset","school_media");fd.append("folder","school_media/"+category+"/"+folder);const response=await fetch("https://api.cloudinary.com/v1_1/vya2ucjl/"+resourceType+"/upload",{method:"POST",body:fd}),result=await response.json();if(!response.ok)throw new Error(result.error?.message||"Cloudinary upload failed");if(!result.secure_url)throw new Error("Cloudinary bai dawo da secure URL ba.");await db.collection("schoolMedia").add({url:result.secure_url,publicId:result.public_id||"",resourceType,type:resourceType,kind:category==="audio"?"audio":category,category,folderName:folder,caption:$("mediaCaption").value.trim()||file.name,originalName:file.name,likes:[],createdAt:firebase.firestore.FieldValue.serverTimestamp(),createdBy:user.uid});done++}e.target.reset();$("mediaStatus").textContent="An ɗora fayiloli "+done+" cikin folder "+folder+"."}catch(err){$("mediaStatus").textContent="An ɗora "+done+"/"+files.length+". Kuskure: "+err.message}finally{btn.disabled=false}};
-function facebookLiveData(raw){
- try{
-  const u=new URL(raw);const host=u.hostname.toLowerCase().replace(/^www\./,"").replace(/^m\./,"");
-  if(!["facebook.com","fb.watch"].includes(host))return null;
-  if(host==="facebook.com" && !/(\/videos\/|\/watch\/?|\/live\/|\/reel\/)/i.test(u.pathname) && !u.searchParams.has("v"))return null;
-  const canonical=u.href;
-  const embed="https://www.facebook.com/plugins/video.php?href="+encodeURIComponent(canonical)+"&show_text=false&width=1280";
-  return {canonical,embed};
- }catch(e){return null}
+  for(const file of files){
+   status.textContent="Ana ɗora "+(done+1)+"/"+files.length+": "+file.name;
+   const resourceType=kind==="photo"?"image":"video",fd=new FormData();
+   fd.append("file",file);fd.append("upload_preset","school_media");fd.append("folder","school_media/"+kind);
+   const response=await fetch("https://api.cloudinary.com/v1_1/vya2ucjl/"+resourceType+"/upload",{method:"POST",body:fd}),result=await response.json();
+   if(!response.ok)throw new Error(result.error?.message||"Cloudinary upload failed");
+   if(!result.secure_url)throw new Error("Cloudinary bai dawo da secure URL ba.");
+   await adminDb.collection("schoolMedia").add({url:result.secure_url,publicId:result.public_id||"",resourceType,type:resourceType,kind,category:kind,caption:caption.trim(),originalName:file.name,mimeType:file.type,fileSize:file.size,likes:[],createdAt:firebase.firestore.FieldValue.serverTimestamp(),createdBy:adminAuth.currentUser.uid});
+   done++;
+  }
+  status.textContent="An ɗora "+done+" fayil cikin nasara.";return true;
+ }catch(error){console.error("Media upload:",error);status.textContent="An ɗora "+done+"/"+files.length+". Kuskure: "+(error.message||error.code);return false}
+ finally{button.disabled=false}
 }
-function renderLiveArchive(items){const root=$("liveArchiveList");if(!root)return;root.innerHTML="";if(!Array.isArray(items)||!items.length){root.innerHTML='<div class="empty">No saved recordings yet.</div>';return}items.slice().sort((a,b)=>(b.endedAt||"").localeCompare(a.endedAt||"")).forEach((item,index)=>{const card=document.createElement("article");card.className="media-card";const title=document.createElement("div");title.className="media-caption";title.textContent=item.title||"School Live Recording";card.appendChild(title);const date=document.createElement("p");date.className="small";date.style.padding="0 11px";date.textContent=item.endedAt?"Ended: "+new Date(item.endedAt).toLocaleString():"Saved recording";card.appendChild(date);const replayData=facebookLiveData(item.sourceUrl||"");if(replayData){const frame=document.createElement("iframe");frame.src=replayData.embed;frame.title=item.title||"Facebook Live replay";frame.loading="lazy";frame.allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share";frame.allowFullscreen=true;frame.style.cssText="width:100%;aspect-ratio:16/9;border:0;background:#111";card.appendChild(frame)}if(adminUser()){const del=document.createElement("button");del.className="action";del.style.margin="0 11px 11px";del.textContent="Delete";del.onclick=async()=>{if(!confirm("Delete this saved replay link?"))return;try{const ref=db.collection("schoolLive").doc("current");const snap=await ref.get();const arr=(snap.data()?.archives||[]).filter(a=>a.sourceUrl!==item.sourceUrl);await ref.update({archives:arr});renderLiveArchive(arr)}catch(e){alert("Could not remove recording: "+e.message)}};card.appendChild(del)}root.appendChild(card)})}
-function listenLive(){if(unsubLive)unsubLive();unsubLive=db.collection("schoolLive").doc("current").onSnapshot(doc=>{const x=doc.exists?doc.data():{};const liveData=facebookLiveData(x.sourceUrl||"");const active=!!x.isLive&&!!liveData;$("liveTitle").textContent="ABI AYYUB PORTAL";$("liveStatus").textContent=active?"🔴 LIVE NOW":"No live stream is active right now.";$("copyLiveLinkBtn").classList.toggle("hidden",!active);$("copyLiveLinkBtn").onclick=async()=>{try{await navigator.clipboard.writeText(liveData.canonical);$("copyLiveLinkBtn").textContent="✓ Link copied"}catch(e){window.prompt("Copy school live link:",liveData.canonical)}};$("livePlayerWrap").classList.toggle("hidden",!active);$("liveFallback").classList.toggle("hidden",active);if(active){$("livePlayer").src=liveData.embed}else{$("livePlayer").src=""}renderLiveArchive(x.archives||[]);if(adminUser()){$("liveAdminTitle").value=x.title||"";$("liveAdminUrl").value=x.sourceUrl||"";$("liveEnabled").checked=!!x.isLive;const announcement=x.announcement||"📢 ABI AYYUB PORTAL — Ana sanar da iyaye da ɗalibai su bibiyi darussa, halartar aji, da saƙonnin hukuma domin samun ingantaccen ilimi da tarbiyya.";const track=$("liveAnnouncementText");if(track)track.textContent=announcement;if($("liveAnnouncementInput"))$("liveAnnouncementInput").value=x.announcement||""}},err=>{console.error("Live listener",err);$("liveStatus").textContent="Unable to load live settings. Check Firestore Rules."})}
-$("liveForm").onsubmit=async e=>{e.preventDefault();if(!adminUser())return;const sourceUrl=$("liveAdminUrl").value.trim(),liveData=facebookLiveData(sourceUrl);if(!liveData){$("liveAdminStatus").textContent="Please enter a valid Facebook Live or Facebook video URL.";return}const b=e.target.querySelector('button[type="submit"]');b.disabled=true;$("liveAdminStatus").textContent="Saving...";try{await db.collection("schoolLive").doc("current").set({title:$("liveAdminTitle").value.trim(),sourceUrl,embedUrl:liveData.embed,isLive:$("liveEnabled").checked,provider:"facebook",announcement:$("liveAnnouncementInput").value.trim(),updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:user.uid},{merge:true});$("liveAdminStatus").textContent="Facebook Live settings saved."}catch(err){$("liveAdminStatus").textContent="Save failed: "+err.message}finally{b.disabled=false}};
-$("liveStopBtn").onclick=async()=>{if(!adminUser())return;try{const ref=db.collection("schoolLive").doc("current"),snap=await ref.get(),x=snap.exists?snap.data():{},url=x.sourceUrl||$("liveAdminUrl").value.trim();const archive=facebookLiveData(url);const archives=Array.isArray(x.archives)?x.archives.slice():[];if(archive&&url&&!archives.some(a=>a.sourceUrl===url)){archives.push({title:x.title||$("liveAdminTitle").value.trim()||"School Live Recording",sourceUrl:url,endedAt:new Date().toISOString()})}await ref.set({isLive:false,archives,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:user.uid},{merge:true});$("liveEnabled").checked=false;$("liveAdminStatus").textContent="Live ended and its replay link was saved in the recordings archive."}catch(err){$("liveAdminStatus").textContent="Could not end live: "+err.message}};
-
+$("photoUploadForm").onsubmit=async e=>{e.preventDefault();if(await uploadMediaFiles("photo",[...$("photoFiles").files],$("photoCaption").value,"photoUploadStatus","photoUploadBtn"))e.target.reset()};
+$("videoUploadForm").onsubmit=async e=>{e.preventDefault();if(await uploadMediaFiles("video",[...$("videoFiles").files],$("videoCaption").value,"videoUploadStatus","videoUploadBtn"))e.target.reset()};
+$("audioUploadForm").onsubmit=async e=>{e.preventDefault();if(await uploadMediaFiles("audio",[...$("audioFiles").files],$("audioCaption").value,"audioUploadStatus","audioUploadBtn"))e.target.reset()};
 async function loadCounts(){try{const [a,p,m]=await Promise.all([db.collection("studentApplications").get(),db.collection("schoolPosts").get(),db.collection("schoolMedia").get()]);$("studentCount").textContent=a.size;$("postCount").textContent=p.size;$("mediaCount").textContent=m.size}catch(e){console.warn(e)}}
 function start(){if(!window.firebase){$("authMessage").textContent="Firebase SDK bai loda ba. Duba internet.";return}try{const mainApp=firebase.apps.find(a=>a.name==="[DEFAULT]")||firebase.initializeApp(firebaseConfig);adminApp=firebase.apps.find(a=>a.name==="abi-admin")||firebase.initializeApp(firebaseConfig,"abi-admin");auth=mainApp.auth();mainDb=mainApp.firestore();db=mainDb;adminAuth=adminApp.auth();adminDb=adminApp.firestore();storage=mainApp.storage();auth.onAuthStateChanged(u=>{if(adminMode)return;db=mainDb;setSignedIn(u)});adminAuth.onAuthStateChanged(u=>{if(u){adminMode=true;db=adminDb;setSignedIn(u)}else if(adminMode){adminMode=false;db=mainDb;setSignedIn(auth.currentUser)}})}catch(e){console.error(e);$("authMessage").textContent="An samu matsala wajen haɗa Firebase: "+e.message}}
 $("switchAuth").onclick=()=>{registerMode=!registerMode;applyLanguage(currentLang);$("passwordInput").autocomplete=registerMode?"new-password":"current-password"};
