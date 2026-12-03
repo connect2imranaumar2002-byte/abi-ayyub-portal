@@ -356,12 +356,16 @@ main{padding:clamp(16px,2.4vw,34px)}
 </div>
 <a class="free-chat-launch" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" aria-label="Open free AI chat for student help"><span>✦</span><span>Free Chat</span></a>
 
-<!-- Firebase SDK removed: portal is running in standalone mode. -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
 <!-- Firebase SDK removed: portal is running in standalone mode. -->
 <!-- Firebase SDK removed: portal is running in standalone mode. -->
 <!-- Firebase SDK removed: portal is running in standalone mode. -->
 <script>
-/* Firebase configuration intentionally removed. */
+/* Firebase configuration for the ABI AYYUB PORTAL project */
+const firebaseConfig={apiKey:"AIzaSyA2SJJIIHqwHrxGFzbgKl6scJNzra6ai9A",authDomain:"abi-ayyubal-ansari.firebaseapp.com",projectId:"abi-ayyubal-ansari",storageBucket:"abi-ayyubal-ansari.firebasestorage.app",messagingSenderId:"245119148360",appId:"1:245119148360:web:7643225d73248ea072937d"};
 const ADMIN_EMAILS=["connect2imranaumar2002@gmail.com"];
 const ADMIN_EMAIL=ADMIN_EMAILS[0];
 const ADMIN_NAME="Imrana Umar Abubakar";
@@ -508,28 +512,21 @@ $("videoUploadForm").onsubmit=async e=>{e.preventDefault();if(await uploadMediaF
 $("audioUploadForm").onsubmit=async e=>{e.preventDefault();if(await uploadMediaFiles("audio",[...$("audioFiles").files],$("audioCaption").value,"audioUploadStatus","audioUploadBtn"))e.target.reset()};
 async function loadCounts(){try{const [a,p,m]=await Promise.all([db.collection("studentApplications").get(),db.collection("schoolPosts").get(),db.collection("schoolMedia").get()]);$("studentCount").textContent=a.size;$("postCount").textContent=p.size;$("mediaCount").textContent=m.size}catch(e){console.warn(e)}}
 function start(){
-  // Standalone mode: no Firebase SDK, Authentication, Firestore or Storage connection.
-  user={uid:"local-visitor",displayName:"Portal Visitor",email:"",isGuest:true};
-  adminMode=false;auth=null;db=null;mainDb=null;adminApp=null;adminAuth=null;adminDb=null;storage=null;
-  $("authScreen").classList.add("hidden");
-  $("adminLoginOverlay").classList.add("hidden");
-  $("adminLoginNav").classList.add("hidden");
-  $("app").classList.remove("hidden");
-  $("accountName").textContent="Portal Visitor";
-  $("accountEmail").textContent="Standalone access · No account";
-  $("adminLabel").textContent="Firebase is disconnected.";
-  $("studentPortal").classList.add("hidden");
-  ["adminPostBox","adminMediaBox","adminApplications","adminLiveBox","studentRecorderBox","mediaBulkTools","adminAttachmentNav"].forEach(id=>$(id)?.classList.add("hidden"));
-  ["studentCount","postCount","mediaCount"].forEach(id=>$(id).textContent="—");
-  const notice=document.createElement("div");
-  notice.className="panel";
-  notice.style.cssText="margin:0 0 18px;border:1px solid #e5c77e;background:#fff9e9;color:#59451a";
-  notice.innerHTML="<strong>Standalone mode is active.</strong><br>Firebase Authentication, Firestore Database and Firebase Storage are disconnected. Live school records, registration submissions, announcements and media uploads are temporarily unavailable.";
-  const main=document.querySelector("#app main");
-  if(main)main.prepend(notice);
-  document.querySelectorAll("#app form").forEach(form=>{form.querySelectorAll("input,textarea,select,button").forEach(el=>el.disabled=true);});
-  ["postsList","mediaFolderGrid","liveVideosList"].forEach(id=>{const el=$(id);if(el)el.innerHTML='<div class="empty">This section is unavailable while Firebase is disconnected.</div>';});
-  showPage("dashboard");
+  if(!window.firebase){console.error("Firebase SDK failed to load.");$("adminLabel").textContent="Connection error — reload the page.";return}
+  try{
+    const mainApp=firebase.apps.find(a=>a.name==="[DEFAULT]")||firebase.initializeApp(firebaseConfig);
+    adminApp=firebase.apps.find(a=>a.name==="abi-admin")||firebase.initializeApp(firebaseConfig,"abi-admin");
+    auth=mainApp.auth();mainDb=mainApp.firestore();db=mainDb;
+    adminAuth=adminApp.auth();adminDb=adminApp.firestore();storage=mainApp.storage();
+    const guestId=localStorage.getItem("abiPortalGuestId")||("guest_"+Math.random().toString(36).slice(2)+Date.now().toString(36));
+    localStorage.setItem("abiPortalGuestId",guestId);
+    adminMode=false;
+    setSignedIn({uid:guestId,displayName:"Portal Visitor",email:"",isGuest:true});
+    adminAuth.onAuthStateChanged(u=>{
+      if(u){adminMode=true;db=adminDb;setSignedIn(u)}
+      else{adminMode=false;db=mainDb;setSignedIn({uid:guestId,displayName:"Portal Visitor",email:"",isGuest:true})}
+    });
+  }catch(e){console.error(e);$("adminLabel").textContent="An samu matsala wajen haɗa Portal: "+e.message}
 }
 $("switchAuth").onclick=()=>{registerMode=!registerMode;applyLanguage(currentLang);$("passwordInput").autocomplete=registerMode?"new-password":"current-password"};
 
